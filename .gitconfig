@@ -40,8 +40,11 @@
 	st = ! printf '%s' \"last fetched at: \" && git lft && echo && git status   # status (with lft)
   dac = ! git clean -df && git restore . # discard all changes (excluding staged changes)
   # switch to a temporary branch from current branch
-  swt = "!f() { \
-        local name=\"temp-$(date +'%b%d-%H%M' | tr '[:upper:]' '[:lower:]')\"; \
+  # an argument, if provided, will be branch prefix
+  temp = "!f() { \
+        local ts=\"$(date +'%b%d-%H%M' | tr '[:upper:]' '[:lower:]')\"; \
+        local name=\"temp-$ts\"; \
+        if [ -n \"$1\" ]; then name=\"$1/temp-$ts\"; fi; \
         git switch -c \"$name\"; \
     }; f"
 
