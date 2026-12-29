@@ -1,6 +1,3 @@
-[user]
-	name = Patrick Star
-	email = p@rick.com
 [init]
 	defaultBranch = main
 [fetch]
@@ -36,7 +33,7 @@
 
   # shell (with `!` prefix)
 	la = ! git config -l | grep -E "^alias" # list all aliases
-  lft = ! stat -c %y $(git rev-parse --show-toplevel)/.git/FETCH_HEAD 2>/dev/null || stat -f "%Sm" $(git rev-parse --show-toplevel)/.git/FETCH_HEAD # last fetch time
+  lft = "!f() { f=$(git rev-parse --git-path FETCH_HEAD); if [ -f \"$f\" ]; then stat -c %y \"$f\" 2>/dev/null || stat -f \"%Sm\" \"$f\"; else echo 'never (run git fetch)'; fi; }; f" # last fetch time
 	st = ! printf '%s' \"last fetched at: \" && git lft && echo && git status   # status (with lft)
   dac = ! git clean -df && git restore . # discard all changes (excluding staged changes)
   # switch to a temporary branch from current branch
@@ -47,6 +44,9 @@
         if [ -n \"$1\" ]; then name=\"$1/temp-$ts\"; fi; \
         git switch -c \"$name\"; \
     }; f"
+
+[include]
+  path = ~/.gitconfig.local # such as user name & email
 
 # Use the personal SSH key for any repository under ~/personal/
 [includeIf "gitdir:~/personal/"]
